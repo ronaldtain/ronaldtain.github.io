@@ -79,10 +79,12 @@ input, select, textarea {
 /* Colors */
 
 	:root {
-		--color-black: #0D0B09;
-		--color-white: #FCF6F0;
+		--color-black: #0D0B08;
+		--color-white: #FAECDD;
 		--color-accent-light: #5FB3FC;
 		--color-accent-dark: #0777D8;
+		--color-accent-darker: #064781;
+		--color-accent-darkest: #013155;
 	}
 
 /* Basic */
@@ -113,7 +115,7 @@ input, select, textarea {
 
 	body {
 		/* background: #ffffff; */
-		background: var(--color-white);
+		background-color: var(--color-white);
 	}
 
 		body.is-preload *, body.is-preload *:before, body.is-preload *:after {
@@ -131,7 +133,7 @@ input, select, textarea {
 
 	body, input, select, textarea {
 		/* color: #585858; */
-		color: var(--color-black);
+		color: var(--color-accent-darkest);
 		font-family: "Martel", Helvetica, sans-serif;
 		font-size: 14pt;
 		/* font-weight: 300; */
@@ -2806,6 +2808,10 @@ input, select, textarea {
 				background-color: var(--color-accent-dark);
 			}
 
+			.tiles article.style8 > .image:before {
+				background-color: var(--color-accent-darker);
+			}
+
 			body:not(.is-touch) .tiles article:hover > .image {
 				-moz-transform: scale(1.1);
 				-webkit-transform: scale(1.1);
@@ -3252,8 +3258,8 @@ input, select, textarea {
 	#footer {
 		padding: 5em 0 6em 0;
 		/* background-color: #f6f6f6; */
-		background-color: var(--color-black);
-		color: var(--color-white)
+		background-color: var(--color-white);
+		color: inherit;
 	}
 
 		#footer > .inner {
@@ -3295,16 +3301,16 @@ input, select, textarea {
 			}
 
 			#footer > .inner a {
-				color: var(--color-accent-light);
+				color: var(--color-accent-dark);
 			}
 
 				#footer > .inner a:hover {
-					color: var(--color-white) !important;
-					border-color: var(--color-accent-white) !important;
+					color: var(--color-black) !important;
+					border-color: var(--color-black) !important;
 				}
 				
 			#footer > .inner a:not(.icon) {
-				border-bottom: dotted 1px var(--color-accent-light);
+				border-bottom: dotted 1px var(--color-accent-dark);
 			}
 
 				#footer > .inner a:not(.icon):hover {
@@ -3441,7 +3447,12 @@ input, select, textarea {
 
 		}
 
-/* User-defined */
+/* Project */
+
+	.dark {
+		background-color: var(--color-accent-darkest) !important;
+		color: var(--color-white) !important;
+	}
 
 	.project > ul {
 		width: 80%;
@@ -3457,6 +3468,8 @@ input, select, textarea {
 	.project > em {
 		display: block !important;
 		margin-bottom: 4em;
+		font-size: 10pt;
+		letter-spacing: 1pt;
 	}
 
 	ul.primary {
@@ -3485,4 +3498,83 @@ input, select, textarea {
 			color: inherit;
 			background-color: transparent;
 			border-color: var(--color-black);
+		}
+
+/* About me */
+
+	#about-me {
+		padding: 96px 0;
+		background-color: var(--color-accent-darker);
+		color: var(--color-white);
+	}
+
+		.fun-fact {
+			background-color: var(--color-accent-darkest);
+			color: var(--color-white);
+			margin: 32px 0;
+			padding: 32px;
+			border-radius: 16px;
+		}
+
+			.fun-fact > * {
+				margin-left: 32px;
+			}
+
+			.fun-fact > h2 {
+				font-size: 1em;
+			}
+
+		#about-me .row > * > p:nth-child(1) {
+			margin-top: 32px;
+		}
+
+		#about-me .row img {
+			max-width: 100%;
+			height: auto;
+			object-fit: cover;
+			object-position: center top;
+			border-radius: 12px;
+		}
+
+	.profile-card {
+		background-color: var(--color-white);
+		padding: 4px;
+		border-radius: 16px;
+	}
+
+	.profile-card > span {
+		position: absolute;
+	}
+	
+	.profile-card > span img {
+		position: relative;
+		width: clamp(180px, 10vw + 100px, 250px);
+		left: clamp(-64px, -50vw, -30px);
+		top: clamp(20px, -25vw + 10px, 30px);
+	}
+
+	.profile-card > img {
+		border-bottom-left-radius: 64px !important;
+		margin-bottom: 16px;
+	}
+
+	
+	.profile-card > h1 {
+		padding-left: 16px;
+		color: var(--color-accent-darkest);
+		font-family: "Martel", Helvetica, sans-serif;
+		font-style: italic;
+		text-transform: none;
+	}
+	
+		.profile-card > h1 > span {
+			color: var(--color-accent-light);
+		}
+
+		@media screen and (max-width: 1280px) {
+			
+			.profile-card > h1 {
+				font-size: clamp(1.5em, 3.5vw, 2em);
+			}
+
 		}
